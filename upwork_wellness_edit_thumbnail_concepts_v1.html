@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wellness Edit, thumbnail concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --b:#8FD0FF; --p:#FFB3C1; --a:#FFC58F; --m:#A8E6BE;
+  --ink:#16261C; --deep:#1F3D28;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05090A;height:100%}
+body{font-family:'Poppins',Arial,sans-serif;color:#fff;overflow:hidden}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* switcher */
+#ui{position:fixed;top:0;left:0;right:0;height:56px;display:flex;gap:8px;align-items:center;justify-content:center;background:rgba(5,9,10,.9);backdrop-filter:blur(10px);z-index:50;border-bottom:1px solid rgba(255,255,255,.08)}
+#ui button{font:600 13px 'Poppins';color:#cfd8d3;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:40px;padding:9px 16px;cursor:pointer}
+#ui button.on{background:#fff;color:#0b1410}
+#ui .hint{font:400 12px 'JetBrains Mono';color:#6f817a;margin-left:12px}
+#stage{position:absolute;top:56px;left:0;width:1600px;height:1200px;transform-origin:top left}
+body.clean #ui{display:none} body.clean #stage{top:0}
+.board{position:absolute;inset:0;width:1600px;height:1200px;overflow:hidden;display:none}
+.board.on{display:block}
+.abs{position:absolute}
+
+/* shared: phone */
+.pw{position:absolute;transform-origin:top left}
+.phone{position:relative;width:320px;height:660px;border-radius:54px;padding:10px;background:linear-gradient(145deg,#3a403d,#0b0e0d 55%,#2a2f2c);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset,0 50px 120px rgba(0,0,0,.55)}
+.phone .screen{position:relative;width:300px;height:640px;border-radius:44px;overflow:hidden;background:#16261C}
+.phone .island{position:absolute;top:12px;left:50%;width:98px;height:29px;margin-left:-49px;border-radius:20px;background:#000;z-index:3}
+.phone .sbar{position:absolute;top:0;left:0;right:0;height:56px;z-index:2;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));font:600 13px 'Poppins';color:#fff;padding:17px 30px 0;display:flex;justify-content:space-between}
+.phone .scroll{position:absolute;top:0;left:0;width:300px;animation:escroll 20s ease-in-out infinite alternate}
+.phone .scroll img{display:block;width:100%}
+.phone .glare{position:absolute;inset:0;border-radius:44px;background:linear-gradient(115deg,rgba(255,255,255,.14),rgba(255,255,255,0) 35%);z-index:2;pointer-events:none}
+@keyframes escroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 640px))}}
+
+/* shared: animation hooks (replayed on tab switch) */
+.play .rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.play .grow{animation:grow 1.5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,.3s)}
+@keyframes grow{from{width:0}}
+.ring{display:block;overflow:visible}
+.ring circle{fill:none;stroke-linecap:round}
+.ring .val{stroke-dasharray:100;transform:rotate(-90deg);transform-origin:60px 60px}
+.play .ring .val{animation:ringin 2s cubic-bezier(.2,.8,.2,1) both;animation-delay:.3s}
+@keyframes ringin{from{stroke-dashoffset:100}}
+.float{animation:float 6s ease-in-out infinite;animation-delay:var(--fd,0s)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.wire{fill:none;stroke-width:2;stroke-dasharray:6 10;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* ===================== V1 COMMAND CENTRE ===================== */
+.v1{background:#08110D}
+.v1 .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at 50% 45%,#000 40%,transparent 85%)}
+.v1 .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(60px,-40px) scale(1.12)}}
+.g1{position:absolute;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);padding:26px 30px}
+.lab{font:700 12px 'Poppins';letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.v1 h1{font-size:60px;font-weight:300;line-height:1.05;letter-spacing:-.015em}
+.v1 h1 b,.v2 b,.v5 h1 b{font-weight:800}
+.live{display:inline-flex;align-items:center;gap:9px;font:700 12px 'Poppins';letter-spacing:.22em;color:var(--m);padding:8px 14px;border-radius:40px;background:rgba(168,230,190,.08);border:1px solid rgba(168,230,190,.25)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--m);box-shadow:0 0 12px var(--m)}
+.chipm{font-size:12px;color:rgba(255,255,255,.6);padding:8px 14px;border-radius:40px;border:1px solid rgba(255,255,255,.12)}
+.gt{background:linear-gradient(90deg,var(--b),var(--p) 55%,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigN{font-size:76px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.brow{display:grid;grid-template-columns:150px 1fr 34px;gap:14px;align-items:center;margin-top:16px}
+.bn{font-size:15px;font-weight:600;line-height:1.15}
+.bn span{display:block;font-weight:300;font-size:12px;color:rgba(255,255,255,.45)}
+.bt{height:14px;border-radius:10px;background:rgba(255,255,255,.07);overflow:hidden}
+.bf{height:100%;border-radius:10px}
+.bv{font:700 18px 'JetBrains Mono';text-align:right}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:8px 14px;border-radius:40px;margin:0 6px 8px 0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+
+/* ===================== V2 AURORA ===================== */
+.v2{background:#060D0A}
+.v2 .aur{position:absolute;border-radius:50%;filter:blur(110px);opacity:.6}
+.v2 .a1{animation:au1 16s ease-in-out infinite alternate}
+.v2 .a2{animation:au2 19s ease-in-out infinite alternate}
+.v2 .a3{animation:au3 13s ease-in-out infinite alternate}
+@keyframes au1{to{transform:translate(220px,120px) scale(1.2)}}
+@keyframes au2{to{transform:translate(-180px,-140px) scale(.9)}}
+@keyframes au3{to{transform:translate(140px,-200px) scale(1.25)}}
+.v2 .noise{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);background-size:3px 3px}
+.g2{position:absolute;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(24px) saturate(140%);box-shadow:0 24px 70px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);padding:20px 24px}
+.v2 .mega{font-size:270px;font-weight:800;line-height:.82;letter-spacing:-.05em}
+.w2 .t{font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
+.w2 .n{font-size:30px;font-weight:800;margin-top:2px}
+.w2 .s{font-size:12px;font-weight:300;color:rgba(255,255,255,.6)}
+
+/* ===================== V3 LIGHT KEYNOTE ===================== */
+.v3{background:#ffffff;color:var(--ink)}
+.v3 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.v3 .k{font:700 13px 'Poppins';letter-spacing:.3em;text-transform:uppercase;color:#3F86B8}
+.v3 .mega{font-size:200px;font-weight:800;line-height:.85;letter-spacing:-.05em;background:linear-gradient(100deg,#16261C 10%,#3F86B8 60%,#E08CA0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.v3 .sg{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e6ece8}
+.v3 .sg>div{padding:22px 0 20px;border-bottom:1px solid #e6ece8}
+.v3 .sg .n{font-size:40px;font-weight:800;letter-spacing:-.02em}
+.v3 .sg .l{font-size:14px;font-weight:300;color:#50795F}
+.v3 .sg .l b{font-weight:700;color:var(--ink)}
+.v3 .bt{background:#eef3f6}
+.v3 .bn span{color:#7d8f86}
+.v3 .bv{color:var(--ink)}
+.notif{position:absolute;width:400px;border-radius:24px;padding:16px 20px;background:rgba(255,255,255,.82);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);box-shadow:0 20px 60px rgba(22,38,28,.16);display:flex;gap:14px;align-items:center;color:var(--ink)}
+.notif .ic{flex:0 0 44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.notif .t{font-size:15px;font-weight:700}
+.notif .s{font-size:13px;font-weight:300;color:#50795F;line-height:1.3}
+.notif .tm{position:absolute;top:14px;right:18px;font:400 11px 'JetBrains Mono';color:#8fa198}
+.play .slidein{animation:slidein 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes slidein{from{opacity:0;transform:translateX(80px) scale(.96)}}
+.step{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:40px;font-weight:300;font-size:16px}
+.step b{font-size:26px;font-weight:800}
+.arr{display:inline-block;vertical-align:middle;margin:0 10px}
+
+/* ===================== V4 TERMINAL ===================== */
+.v4{background:#040706;font-family:'JetBrains Mono',monospace}
+.v4 .scan{position:absolute;inset:0;background:repeating-linear-gradient(rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none;z-index:20}
+.v4 .sweep{position:absolute;left:0;right:0;height:160px;background:linear-gradient(rgba(143,208,255,0),rgba(143,208,255,.05),rgba(143,208,255,0));animation:sweep 6s linear infinite;z-index:19}
+@keyframes sweep{from{top:-160px}to{top:1200px}}
+.term{position:absolute;border-radius:16px;border:1px solid rgba(143,208,255,.22);background:rgba(10,18,16,.85);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 60px rgba(143,208,255,.06)}
+.term .tb{height:38px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:8px;padding:0 16px;font-size:12px;color:#6f817a}
+.term .tb i{width:11px;height:11px;border-radius:50%}
+.term .body{padding:18px 22px;font-size:17px;line-height:1.75;color:#cfe3da}
+.ln{white-space:nowrap;overflow:hidden;width:0}
+.play .ln{animation:type .7s steps(40) both;animation-delay:var(--d,0s)}
+@keyframes type{from{width:0}to{width:100%}}
+.c-b{color:var(--b)} .c-p{color:var(--p)} .c-a{color:var(--a)} .c-m{color:var(--m)} .c-d{color:#5d7068}
+.cursor{display:inline-block;width:10px;height:20px;background:var(--m);vertical-align:-3px;animation:pulse 1s steps(1) infinite}
+.kpi4 .term{position:relative}
+.kpi4 .n{font-family:'Poppins';font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kpi4 .l{font-size:12px;letter-spacing:.2em;color:#6f817a;margin-top:8px}
+.kpi4 .s{font-size:14px;margin-top:6px}
+.blocks{height:18px;background:repeating-linear-gradient(90deg,currentColor 0 14px,transparent 14px 18px);border-radius:2px}
+.corner{position:absolute;width:26px;height:26px;border-color:var(--b);border-style:solid}
+
+/* ===================== V5 ISOMETRIC ===================== */
+.v5{background:radial-gradient(ellipse at 60% 50%,#183424 0%,#0A140F 55%,#050907 100%)}
+.v5 h1{font-size:54px;font-weight:300;line-height:1.06}
+.stage3d{position:absolute;perspective:2400px}
+.iso{position:absolute;left:50%;top:50%;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-38deg)}
+.plate{position:absolute;left:-210px;top:-290px;width:420px;height:580px;border-radius:40px;transform-style:preserve-3d;border:1.5px solid rgba(255,255,255,.22);background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02));box-shadow:0 0 50px rgba(0,0,0,.25);display:flex;align-items:flex-end;padding:26px 30px}
+.plate .pl{font:700 20px 'Poppins';letter-spacing:.08em;text-transform:uppercase}
+.plate .pl span{display:block;font:400 15px 'JetBrains Mono';letter-spacing:0;text-transform:none;color:rgba(255,255,255,.6);margin-top:4px}
+.play .plate{animation:explode 1.8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes explode{from{transform:translateZ(0);opacity:0}}
+.isophone{position:absolute;left:-160px;top:-330px;transform-style:preserve-3d}
+.play .isophone{animation:explodeP 2s cubic-bezier(.2,.8,.2,1) both;animation-delay:.6s}
+@keyframes explodeP{from{transform:translateZ(0);opacity:0}}
+.hov{animation:hov 7s ease-in-out infinite}
+@keyframes hov{50%{transform:translateY(-14px)}}
+</style>
+</head>
+<body>
+
+<div id="ui">
+  <button data-v="1" class="on">1 · Command centre</button>
+  <button data-v="2">2 · Aurora</button>
+  <button data-v="3">3 · Keynote light</button>
+  <button data-v="4">4 · Terminal</button>
+  <button data-v="5">5 · Exploded 3D</button>
+  <span class="hint">press H to hide this bar for screenshots</span>
+</div>
+
+<div id="stage">
+
+<!-- ============ V1 COMMAND CENTRE ============ -->
+<section class="board v1 on" id="b1">
+  <div class="gridbg"></div>
+  <div class="glow" style="width:520px;height:520px;left:420px;top:240px;background:#3F86B8"></div>
+  <div class="glow" style="width:420px;height:420px;left:860px;top:600px;background:#C96F68;animation-delay:-5s"></div>
+  <div class="glow" style="width:360px;height:360px;left:-80px;top:-60px;background:#2B5336"></div>
+
+  <svg class="abs" width="1600" height="1200" style="left:0;top:0">
+    <defs><linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#8FD0FF"/><stop offset="1" stop-color="#FFB3C1"/></linearGradient></defs>
+    <path class="wire" stroke="url(#w1)" d="M600,420 C560,420 550,335 504,335"/>
+    <path class="wire" stroke="url(#w1)" d="M600,620 C560,620 550,620 504,620"/>
+    <path class="wire" stroke="url(#w1)" d="M600,880 C560,880 550,975 504,975"/>
+    <path class="wire" stroke="url(#w1)" d="M1000,420 C1040,420 1040,450 1080,450"/>
+    <path class="wire" stroke="url(#w1)" d="M1000,760 C1040,760 1040,815 1080,815"/>
+    <path class="wire" stroke="url(#w1)" d="M1000,960 C1040,960 1040,1058 1080,1058"/>
+    <g fill="#8FD0FF"><circle cx="504" cy="335" r="4"/><circle cx="504" cy="620" r="4"/><circle cx="504" cy="975" r="4"/></g>
+    <g fill="#FFB3C1"><circle cx="1080" cy="450" r="4"/><circle cx="1080" cy="815" r="4"/><circle cx="1080" cy="1058" r="4"/></g>
+  </svg>
+
+  <div class="abs rise" style="left:64px;top:50px">
+    <div style="display:flex;gap:10px;align-items:center">
+      <span class="live"><i class="pulse"></i>LIVE REPORT</span>
+      <span class="chipm mono">campaign 6afa421d</span>
+      <span class="chipm mono">mg.barrelsaunauk.com</span>
+    </div>
+    <h1 style="margin-top:18px"><b>The Wellness Edit</b> email launch</h1>
+    <div style="margin-top:10px;font-size:17px;font-weight:300;color:rgba(255,255,255,.6)">Barrel Sauna UK &middot; designed, coded and launched in GoHighLevel &middot; sent 24 Nov 2026, 11:01</div>
+  </div>
+  <div class="abs rise" style="right:64px;top:62px;text-align:right;--d:.2s">
+    <div class="lab">Time to first open</div>
+    <div class="mono gt" style="font-size:64px;font-weight:700;line-height:1.1">+3<span style="font-size:30px"> min</span></div>
+  </div>
+
+  <div class="g1 rise" style="left:64px;top:250px;width:440px;height:170px;--d:.1s">
+    <div class="lab">Delivered</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px">
+      <div class="bigN"><span class="cnt" data-to="370">0</span></div>
+      <div style="width:190px;padding-bottom:8px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.6)"><span>Delivery rate</span><span class="mono" style="color:var(--b)">87.47%</span></div>
+        <div class="bt" style="margin-top:8px"><div class="bf grow" style="width:87.47%;background:linear-gradient(90deg,#3F86B8,var(--b))"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g1 rise" style="left:64px;top:440px;width:440px;height:360px;--d:.2s">
+    <div class="lab">Open rate</div>
+    <div style="position:relative;width:230px;height:230px;margin:16px auto 0">
+      <svg class="ring" viewBox="0 0 120 120" width="230" height="230">
+        <defs><linearGradient id="r1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC58F"/><stop offset="1" stop-color="#FFB3C1"/></linearGradient></defs>
+        <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,.07)" stroke-width="11"/>
+        <circle class="val" cx="60" cy="60" r="50" pathLength="100" stroke="url(#r1)" stroke-width="11" style="stroke-dashoffset:64.05;filter:drop-shadow(0 0 8px rgba(255,179,193,.6))"/>
+      </svg>
+      <div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <div style="font-size:52px;font-weight:800;letter-spacing:-.02em"><span class="cnt" data-to="35.95" data-dec="2">0</span><span style="font-size:26px">%</span></div>
+        <div style="font-size:14px;color:rgba(255,255,255,.55)"><span class="cnt" data-to="133">0</span> opens</div>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:15px;font-weight:300;color:rgba(255,255,255,.65);margin-top:6px">More than <b style="font-weight:700;color:#fff">1 in 3</b> readers opened it</div>
+  </div>
+
+  <div class="g1 rise" style="left:64px;top:820px;width:440px;height:316px;--d:.3s">
+    <div class="lab">List health</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+      <div style="border-radius:18px;background:rgba(168,230,190,.08);padding:16px 18px"><div class="mono" style="font-size:34px;font-weight:700;color:var(--m)">0%</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Spam reports</div></div>
+      <div style="border-radius:18px;background:rgba(168,230,190,.08);padding:16px 18px"><div class="mono" style="font-size:34px;font-weight:700;color:var(--m)">0%</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Soft bounce</div></div>
+      <div style="border-radius:18px;background:rgba(255,255,255,.05);padding:16px 18px"><div class="mono" style="font-size:34px;font-weight:700">1.89%</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Hard bounce</div></div>
+      <div style="border-radius:18px;background:rgba(255,255,255,.05);padding:16px 18px"><div class="mono" style="font-size:34px;font-weight:700">1.89%</div><div style="font-size:13px;color:rgba(255,255,255,.6)">Unsubscribed</div></div>
+    </div>
+  </div>
+
+  <div class="pw rise" style="left:600px;top:238px;transform:scale(1.25);--d:.15s"><div class="phone" data-phone></div></div>
+  <div class="abs mono" style="left:560px;width:480px;top:1098px;text-align:center;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.45)">THE EMAIL &middot; 13 TRACKED LINKS</div>
+
+  <div class="g1 rise" style="left:1080px;top:250px;width:456px;height:400px;--d:.2s">
+    <div class="lab">Where the clicks went</div>
+    <div style="font-size:15px;font-weight:300;color:rgba(255,255,255,.65);margin-top:8px"><b style="font-weight:700;color:#fff"><span class="cnt" data-to="21">0</span> clicks</b> &middot; 15 unique &middot; 11 people</div>
+    <div class="brow"><div class="bn">Walkthrough video<span>thumbnail and button</span></div><div class="bt"><div class="bf grow" style="width:100%;background:linear-gradient(90deg,#3F86B8,var(--b))"></div></div><div class="bv">9</div></div>
+    <div class="brow"><div class="bn">In-stock saunas<span>image and text links</span></div><div class="bt"><div class="bf grow" style="width:89%;background:linear-gradient(90deg,#D9853B,var(--a));--d:.4s"></div></div><div class="bv">8</div></div>
+    <div class="brow"><div class="bn">WhatsApp enquiry<span>pre-filled per sauna</span></div><div class="bt"><div class="bf grow" style="width:22%;background:linear-gradient(90deg,#C96F68,var(--p));--d:.5s"></div></div><div class="bv">2</div></div>
+    <div class="brow"><div class="bn">Magazine PDF<span>The Wellness Edit</span></div><div class="bt"><div class="bf grow" style="width:11%;background:var(--m);--d:.6s"></div></div><div class="bv">1</div></div>
+    <div class="brow"><div class="bn">Workshop tour<span>booking page</span></div><div class="bt"><div class="bf grow" style="width:11%;background:var(--m);--d:.7s"></div></div><div class="bv">1</div></div>
+  </div>
+
+  <div class="g1 rise" style="left:1080px;top:670px;width:456px;height:290px;--d:.3s">
+    <div class="lab">Engagement funnel</div>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px">
+      <div style="display:flex;align-items:center;gap:14px"><div class="grow" style="width:100%;max-width:220px;height:44px;border-radius:14px;background:linear-gradient(90deg,rgba(143,208,255,.35),rgba(143,208,255,.12));display:flex;align-items:center;padding-left:16px;font:700 20px 'JetBrains Mono'">370</div><span style="font-size:14px;color:rgba(255,255,255,.7)">Delivered</span></div>
+      <div style="display:flex;align-items:center;gap:14px"><div class="grow" style="width:150px;height:44px;border-radius:14px;background:linear-gradient(90deg,rgba(255,197,143,.4),rgba(255,197,143,.12));display:flex;align-items:center;padding-left:16px;font:700 20px 'JetBrains Mono';--d:.45s">133</div><span style="font-size:14px;color:rgba(255,255,255,.7)">Opened &middot; 36%</span></div>
+      <div style="display:flex;align-items:center;gap:14px"><div class="grow" style="width:96px;height:44px;border-radius:14px;background:linear-gradient(90deg,rgba(255,179,193,.45),rgba(255,179,193,.14));display:flex;align-items:center;padding-left:16px;font:700 20px 'JetBrains Mono';--d:.6s">15</div><span style="font-size:14px;color:rgba(255,255,255,.7)">Unique clicks &middot; 8% of opens</span></div>
+      <div style="display:flex;align-items:center;gap:14px"><div class="grow" style="width:64px;height:44px;border-radius:14px;background:linear-gradient(90deg,rgba(168,230,190,.5),rgba(168,230,190,.16));display:flex;align-items:center;padding-left:16px;font:700 20px 'JetBrains Mono';--d:.75s">2</div><span style="font-size:14px;color:rgba(255,255,255,.7)">WhatsApp sales enquiries</span></div>
+    </div>
+  </div>
+
+  <div class="g1 rise" style="left:1080px;top:980px;width:456px;height:156px;--d:.4s">
+    <div class="lab" style="margin-bottom:12px">Built with</div>
+    <span class="chip">GoHighLevel</span><span class="chip">Hand-coded HTML</span><span class="chip">Smart list</span><span class="chip">UTM tracking</span><span class="chip">GitHub Pages</span>
+  </div>
+</section>
+
+<!-- ============ V2 AURORA ============ -->
+<section class="board v2" id="b2">
+  <div class="aur a1" style="width:700px;height:700px;left:-120px;top:-160px;background:#2F6FA0"></div>
+  <div class="aur a2" style="width:640px;height:640px;left:900px;top:520px;background:#B65C78"></div>
+  <div class="aur a3" style="width:560px;height:560px;left:520px;top:300px;background:#C27B3E"></div>
+  <div class="aur a1" style="width:480px;height:480px;left:1180px;top:-120px;background:#2B5336;animation-delay:-6s"></div>
+  <div class="noise"></div>
+
+  <div class="abs rise" style="left:84px;top:84px">
+    <div class="lab" style="color:rgba(255,255,255,.7)">The Wellness Edit &middot; email launch &middot; Barrel Sauna UK</div>
+    <div style="display:flex;align-items:flex-end;gap:22px;margin-top:22px">
+      <div class="mega gt"><span class="cnt" data-to="36">0</span>%</div>
+      <div style="font-size:54px;font-weight:300;line-height:1;padding-bottom:22px">opened</div>
+    </div>
+    <div style="font-size:24px;font-weight:300;color:rgba(255,255,255,.78);margin-top:22px;max-width:780px;line-height:1.4">More than <b>1 in 3 readers</b> opened it. The <b>first open landed 3 minutes</b> after it was sent.</div>
+    <div style="margin-top:22px"><span class="chip">GoHighLevel</span><span class="chip">Hand-coded HTML email</span><span class="chip">Smart list</span><span class="chip">UTM on 13 links</span><span class="chip">Dedicated domain</span></div>
+  </div>
+
+  <div class="g2 rise" style="left:84px;top:600px;width:270px;--d:.2s"><div class="lab">Delivered</div><div style="font-size:52px;font-weight:800;margin-top:6px"><span class="cnt" data-to="370">0</span></div><div style="font-size:14px;color:rgba(255,255,255,.65)">87.47% delivery rate</div></div>
+  <div class="g2 rise" style="left:374px;top:600px;width:270px;--d:.3s"><div class="lab">Clicks</div><div style="font-size:52px;font-weight:800;margin-top:6px"><span class="cnt" data-to="21">0</span></div><div style="font-size:14px;color:rgba(255,255,255,.65)">15 unique from 11 people</div></div>
+  <div class="g2 rise" style="left:664px;top:600px;width:270px;--d:.4s"><div class="lab">Spam reports</div><div style="font-size:52px;font-weight:800;margin-top:6px">0%</div><div style="font-size:14px;color:rgba(255,255,255,.65)">0% soft bounce too</div></div>
+
+  <div class="g2 rise" style="left:84px;top:790px;width:850px;height:330px;padding:26px 30px;--d:.45s">
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:34px">
+      <div>
+        <div class="lab">Where the clicks went</div>
+        <div class="brow" style="grid-template-columns:140px 1fr 30px"><div class="bn">Walkthrough video</div><div class="bt"><div class="bf grow" style="width:100%;background:linear-gradient(90deg,#5AAEE8,var(--b))"></div></div><div class="bv">9</div></div>
+        <div class="brow" style="grid-template-columns:140px 1fr 30px"><div class="bn">In-stock saunas</div><div class="bt"><div class="bf grow" style="width:89%;background:linear-gradient(90deg,#E8A066,var(--a));--d:.45s"></div></div><div class="bv">8</div></div>
+        <div class="brow" style="grid-template-columns:140px 1fr 30px"><div class="bn">WhatsApp enquiry</div><div class="bt"><div class="bf grow" style="width:22%;background:var(--p);--d:.6s"></div></div><div class="bv">2</div></div>
+        <div class="brow" style="grid-template-columns:140px 1fr 30px"><div class="bn">Magazine PDF</div><div class="bt"><div class="bf grow" style="width:11%;background:var(--m);--d:.7s"></div></div><div class="bv">1</div></div>
+        <div class="brow" style="grid-template-columns:140px 1fr 30px"><div class="bn">Workshop tour</div><div class="bt"><div class="bf grow" style="width:11%;background:var(--m);--d:.8s"></div></div><div class="bv">1</div></div>
+      </div>
+      <div>
+        <div class="lab">Funnel</div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;color:rgba(255,255,255,.7)">Delivered</span><span class="mono" style="font-size:26px;font-weight:700;color:var(--b)">370</span></div>
+          <svg width="40" height="22" style="margin-left:2px"><path d="M8 4 L20 16 L32 4" stroke="rgba(255,255,255,.5)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;color:rgba(255,255,255,.7)">Opened</span><span class="mono" style="font-size:26px;font-weight:700;color:var(--a)">133</span></div>
+          <svg width="40" height="22" style="margin-left:2px"><path d="M8 4 L20 16 L32 4" stroke="rgba(255,255,255,.5)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;color:rgba(255,255,255,.7)">Unique clicks</span><span class="mono" style="font-size:26px;font-weight:700;color:var(--p)">15</span></div>
+          <svg width="40" height="22" style="margin-left:2px"><path d="M8 4 L20 16 L32 4" stroke="rgba(255,255,255,.5)" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:15px;color:rgba(255,255,255,.7)">WhatsApp enquiries</span><span class="mono" style="font-size:26px;font-weight:700;color:var(--m)">2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pw rise" style="left:1090px;top:170px;transform:scale(1.3);--d:.1s"><div class="phone" data-phone></div></div>
+
+  <div class="g2 w2 float" style="left:968px;top:230px;width:190px;--fd:-1s"><div class="t">&#9889; First open</div><div class="n">+3 min</div><div class="s">after send</div></div>
+  <div class="g2 w2 float" style="left:1388px;top:120px;width:190px;--fd:-3s"><div class="t">&#127916; Video</div><div class="n">43%</div><div class="s">of all clicks</div></div>
+  <div class="g2 w2 float" style="left:950px;top:640px;width:200px;--fd:-2s"><div class="t">&#128172; WhatsApp</div><div class="n">2</div><div class="s">sauna enquiries</div></div>
+  <div class="g2 w2 float" style="left:1356px;top:820px;width:220px;--fd:-4s"><div class="t">List health</div><div class="n" style="font-size:22px">1.89%</div><div class="s">hard bounce</div><div class="s">1.89% unsubscribed</div></div>
+  <div class="g2 w2 float" style="left:1010px;top:1040px;width:330px;--fd:-5s"><div class="s" style="font-size:13px">sent from <b style="font-weight:700;color:#fff">mg.barrelsaunauk.com</b> &middot; 24 Nov 2026</div></div>
+</section>
+
+<!-- ============ V3 KEYNOTE LIGHT ============ -->
+<section class="board v3" id="b3">
+  <div class="blob" style="width:520px;height:520px;left:1000px;top:80px;background:#C6E2F5"></div>
+  <div class="blob" style="width:460px;height:460px;left:1180px;top:640px;background:#F6CFCB;animation-delay:-6s"></div>
+  <div class="blob" style="width:380px;height:380px;left:760px;top:820px;background:#F9CFA2;animation-delay:-3s"></div>
+
+  <div class="abs rise" style="left:90px;top:84px">
+    <div class="k">Campaign report &middot; 24 Nov 2026</div>
+    <div style="font-size:58px;font-weight:300;line-height:1.05;margin-top:16px;letter-spacing:-.015em"><b style="font-weight:800">The Wellness Edit</b><br>email launch</div>
+  </div>
+  <div class="abs rise" style="left:84px;top:300px;--d:.15s;display:flex;align-items:flex-end;gap:18px">
+    <div class="mega"><span class="cnt" data-to="35.95" data-dec="2">0</span><span style="font-size:110px">%</span></div>
+    <div style="font-size:40px;font-weight:300;padding-bottom:26px;color:#50795F">opened</div>
+  </div>
+
+  <div class="abs sg rise" style="left:90px;top:560px;width:820px;--d:.25s">
+    <div><div class="n"><span class="cnt" data-to="370">0</span></div><div class="l"><b>Delivered</b> &middot; 87.47%</div></div>
+    <div><div class="n"><span class="cnt" data-to="21">0</span></div><div class="l"><b>Clicks</b> &middot; 15 unique</div></div>
+    <div><div class="n">+3 min</div><div class="l"><b>First open</b> after send</div></div>
+    <div><div class="n" style="color:#417C51">0%</div><div class="l"><b>Spam</b> &middot; 0% soft bounce</div></div>
+    <div><div class="n">1.89%</div><div class="l"><b>Hard bounce</b></div></div>
+    <div><div class="n">1.89%</div><div class="l"><b>Unsubscribed</b></div></div>
+  </div>
+
+  <div class="abs rise" style="left:90px;top:810px;width:820px;--d:.35s">
+    <div class="k" style="color:#50795F">Where the clicks went</div>
+    <div class="brow" style="grid-template-columns:190px 1fr 34px"><div class="bn">Walkthrough video</div><div class="bt"><div class="bf grow" style="width:100%;background:linear-gradient(90deg,#9CCBEE,#3F86B8)"></div></div><div class="bv">9</div></div>
+    <div class="brow" style="grid-template-columns:190px 1fr 34px"><div class="bn">In-stock saunas page</div><div class="bt"><div class="bf grow" style="width:89%;background:linear-gradient(90deg,#F9CFA2,#D9853B);--d:.45s"></div></div><div class="bv">8</div></div>
+    <div class="brow" style="grid-template-columns:190px 1fr 34px"><div class="bn">WhatsApp enquiry</div><div class="bt"><div class="bf grow" style="width:22%;background:linear-gradient(90deg,#F6CFCB,#C96F68);--d:.55s"></div></div><div class="bv">2</div></div>
+    <div class="brow" style="grid-template-columns:190px 1fr 34px"><div class="bn">Magazine and tour</div><div class="bt"><div class="bf grow" style="width:22%;background:linear-gradient(90deg,#c7dcc0,#8fae86);--d:.65s"></div></div><div class="bv">2</div></div>
+  </div>
+
+  <div class="abs rise" style="left:90px;top:1080px;--d:.5s;display:flex;align-items:center">
+    <span class="step" style="background:#C6E2F5"><b>370</b>delivered</span>
+    <svg class="arr" width="46" height="30"><path d="M6 15 H34 M24 5 L36 15 L24 25" stroke="#16261C" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="step" style="background:#F9CFA2"><b>133</b>opened</span>
+    <svg class="arr" width="46" height="30"><path d="M6 15 H34 M24 5 L36 15 L24 25" stroke="#16261C" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="step" style="background:#F6CFCB"><b>15</b>clicked</span>
+    <svg class="arr" width="46" height="30"><path d="M6 15 H34 M24 5 L36 15 L24 25" stroke="#16261C" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="step" style="background:#dbe7dd"><b>2</b>WhatsApp enquiries</span>
+  </div>
+
+  <div class="abs" style="left:1090px;top:110px;perspective:1800px">
+    <div style="transform:rotateY(-20deg) rotateX(7deg) rotateZ(2deg);transform-origin:center">
+      <div class="pw rise" style="position:relative;transform:scale(1.32);--d:.1s"><div class="phone" data-phone style="box-shadow:0 0 0 1.5px rgba(255,255,255,.2) inset,40px 60px 120px rgba(22,38,28,.32),10px 20px 40px rgba(22,38,28,.18)"></div></div>
+    </div>
+  </div>
+
+  <div class="notif slidein" style="left:900px;top:690px;--d:.8s"><div class="ic" style="background:#C6E2F5">&#9993;&#65039;</div><div><div class="t">Email opened</div><div class="s">First reader, 3 minutes after send</div></div><div class="tm">11:04</div></div>
+  <div class="notif slidein" style="left:930px;top:792px;--d:1.3s"><div class="ic" style="background:#F9CFA2">&#127916;</div><div><div class="t">Walkthrough video</div><div class="s">The top link, 9 clicks</div></div><div class="tm">now</div></div>
+  <div class="notif slidein" style="left:900px;top:894px;--d:1.8s"><div class="ic" style="background:#F6CFCB">&#128172;</div><div><div class="t">WhatsApp &middot; Wooden Roof</div><div class="s">Hi, I'm interested in the in-stock Wooden Roof sauna</div></div></div>
+  <div class="notif slidein" style="left:930px;top:1006px;--d:2.3s"><div class="ic" style="background:#dbe7dd">&#128172;</div><div><div class="t">WhatsApp &middot; Nomad</div><div class="s">Hi, I'm interested in the pre-owned Nomad mobile sauna</div></div></div>
+</section>
+
+<!-- ============ V4 TERMINAL ============ -->
+<section class="board v4" id="b4">
+  <div class="sweep"></div><div class="scan"></div>
+
+  <div class="abs rise" style="left:56px;top:40px;display:flex;align-items:center;gap:16px;font-family:'Poppins'">
+    <span class="live"><i class="pulse"></i>CAMPAIGN COMPLETE</span>
+    <span style="font-size:30px;font-weight:300"><b style="font-weight:800">The Wellness Edit</b> &middot; email launch</span>
+  </div>
+  <div class="abs" style="right:56px;top:50px;font-size:13px;color:#5d7068">barrel_sauna_uk / ghl / 2026-11-24</div>
+
+  <div class="term rise" style="left:56px;top:110px;width:780px;height:490px">
+    <div class="tb"><i style="background:#FF8A80"></i><i style="background:#FFC58F"></i><i style="background:#A8E6BE"></i><span style="margin-left:10px">nikki@ghl &#8212; campaign-stats</span></div>
+    <div class="body">
+      <div class="ln" style="--d:.2s"><span class="c-m">$</span> ghl campaign stats <span class="c-b">--id</span> 6afa421d</div>
+      <div class="ln" style="--d:.9s"><span class="c-d">name</span>        Expo &middot; The Wellness Edit Magazine</div>
+      <div class="ln" style="--d:1.4s"><span class="c-d">subject</span>     Big news: we've moved to a new workshop</div>
+      <div class="ln" style="--d:1.9s"><span class="c-d">audience</span>    expo leads + leads from last 30 days</div>
+      <div class="ln" style="--d:2.4s"><span class="c-d">sent</span>        2026-11-24 11:01  <span class="c-d">first_open</span> 11:04 <span class="c-m">(+3m)</span></div>
+      <div class="ln" style="--d:2.9s"><span class="c-d">delivered</span>   <span class="c-b">370</span>  (87.47%)</div>
+      <div class="ln" style="--d:3.4s"><span class="c-d">opened</span>      <span class="c-a">133</span>  (35.95%)</div>
+      <div class="ln" style="--d:3.9s"><span class="c-d">clicks</span>      <span class="c-p">21</span> total / 15 unique / 11 people</div>
+      <div class="ln" style="--d:4.4s"><span class="c-d">spam</span> 0.00%  <span class="c-d">soft</span> 0.00%  <span class="c-d">hard</span> 1.89%  <span class="c-d">unsub</span> 1.89%</div>
+      <div class="ln" style="--d:4.9s"><span class="c-m">&#10003; status: complete</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+
+  <div class="term rise" style="left:56px;top:630px;width:780px;height:510px;--d:.2s">
+    <div class="tb"><span>clicks.by_link</span><span style="margin-left:auto">13 links &middot; utm tagged</span></div>
+    <div class="body" style="font-size:15px">
+      <div style="display:grid;grid-template-columns:210px 1fr 40px;gap:14px;align-items:center;margin:8px 0 20px"><span>walkthrough_video</span><div class="blocks grow" style="width:100%;color:var(--b)"></div><span class="c-b" style="text-align:right">9</span></div>
+      <div style="display:grid;grid-template-columns:210px 1fr 40px;gap:14px;align-items:center;margin-bottom:20px"><span>in_stock_saunas</span><div class="blocks grow" style="width:89%;color:var(--a);--d:.45s"></div><span class="c-a" style="text-align:right">8</span></div>
+      <div style="display:grid;grid-template-columns:210px 1fr 40px;gap:14px;align-items:center;margin-bottom:20px"><span>whatsapp_enquiry</span><div class="blocks grow" style="width:22%;color:var(--p);--d:.6s"></div><span class="c-p" style="text-align:right">2</span></div>
+      <div style="display:grid;grid-template-columns:210px 1fr 40px;gap:14px;align-items:center;margin-bottom:20px"><span>magazine_pdf</span><div class="blocks grow" style="width:11%;color:var(--m);--d:.7s"></div><span class="c-m" style="text-align:right">1</span></div>
+      <div style="display:grid;grid-template-columns:210px 1fr 40px;gap:14px;align-items:center;margin-bottom:24px"><span>workshop_tour</span><div class="blocks grow" style="width:11%;color:var(--m);--d:.8s"></div><span class="c-m" style="text-align:right">1</span></div>
+      <div style="border-top:1px dashed rgba(255,255,255,.14);padding-top:16px;color:#8ea79c">&gt; top performer: <span class="c-b">walkthrough_video</span> &middot; 43% of all clicks</div>
+    </div>
+  </div>
+
+  <div class="abs kpi4" style="left:870px;top:110px;width:674px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="term rise" style="padding:24px 26px;--d:.1s"><div class="n c-b"><span class="cnt" data-to="370">0</span></div><div class="l">DELIVERED</div><div class="s c-d">87.47% delivery rate</div></div>
+    <div class="term rise" style="padding:24px 26px;--d:.2s"><div class="n c-a"><span class="cnt" data-to="35.95" data-dec="2">0</span>%</div><div class="l">OPEN RATE</div><div class="s c-d">133 opens &middot; 1 in 3</div></div>
+    <div class="term rise" style="padding:24px 26px;--d:.3s"><div class="n c-p"><span class="cnt" data-to="21">0</span></div><div class="l">CLICKS</div><div class="s c-d">15 unique &middot; 8% of openers</div></div>
+    <div class="term rise" style="padding:24px 26px;--d:.4s"><div class="n c-m">0.00%</div><div class="l">SPAM</div><div class="s c-d">dedicated sending domain</div></div>
+  </div>
+
+  <div class="term rise" style="left:870px;top:530px;width:330px;height:610px;--d:.3s">
+    <div class="tb"><span>funnel</span></div>
+    <div class="body" style="font-size:15px;line-height:1.5">
+      <div class="c-d">delivered</div><div style="font:800 46px 'Poppins'" class="c-b">370</div>
+      <div style="padding-left:14px;color:#5d7068">&#9474;<br>&#9660;</div>
+      <div class="c-d">opened</div><div style="font:800 46px 'Poppins'" class="c-a">133</div>
+      <div style="padding-left:14px;color:#5d7068">&#9474;<br>&#9660;</div>
+      <div class="c-d">unique clicks</div><div style="font:800 46px 'Poppins'" class="c-p">15</div>
+      <div style="padding-left:14px;color:#5d7068">&#9474;<br>&#9660;</div>
+      <div class="c-d">whatsapp enquiries</div><div style="font:800 46px 'Poppins'" class="c-m">2</div>
+    </div>
+  </div>
+
+  <div class="abs" style="left:1236px;top:560px">
+    <div class="pw rise" style="position:relative;transform:scale(.86);--d:.2s"><div class="phone" data-phone></div></div>
+    <div class="corner" style="left:-14px;top:-14px;border-width:3px 0 0 3px"></div>
+    <div class="corner" style="left:274px;top:-14px;border-width:3px 3px 0 0"></div>
+    <div class="corner" style="left:-14px;top:556px;border-width:0 0 3px 3px"></div>
+    <div class="corner" style="left:274px;top:556px;border-width:0 3px 3px 0"></div>
+  </div>
+</section>
+
+<!-- ============ V5 EXPLODED 3D ============ -->
+<section class="board v5" id="b5">
+  <div class="abs rise" style="left:72px;top:72px">
+    <div class="lab" style="color:var(--m)">How it was built &middot; and how it performed</div>
+    <h1 style="margin-top:16px"><b>The Wellness Edit</b><br>email launch</h1>
+    <div style="font-size:16px;font-weight:300;color:rgba(255,255,255,.6);margin-top:12px">Barrel Sauna UK &middot; GoHighLevel &middot; 24 Nov 2026</div>
+  </div>
+
+  <div class="abs" style="left:72px;top:340px;width:520px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="g1 rise" style="position:relative;--d:.1s"><div class="lab">Delivered</div><div class="bigN" style="font-size:56px;margin-top:8px"><span class="cnt" data-to="370">0</span></div><div style="font-size:13px;color:rgba(255,255,255,.55)">87.47%</div></div>
+    <div class="g1 rise" style="position:relative;--d:.2s"><div class="lab">Open rate</div><div class="bigN gt" style="font-size:56px;margin-top:8px"><span class="cnt" data-to="35.95" data-dec="2">0</span>%</div><div style="font-size:13px;color:rgba(255,255,255,.55)">133 opens</div></div>
+    <div class="g1 rise" style="position:relative;--d:.3s"><div class="lab">Clicks</div><div class="bigN" style="font-size:56px;margin-top:8px"><span class="cnt" data-to="21">0</span></div><div style="font-size:13px;color:rgba(255,255,255,.55)">15 unique &middot; 11 people</div></div>
+    <div class="g1 rise" style="position:relative;--d:.4s"><div class="lab">First open</div><div class="bigN" style="font-size:56px;margin-top:8px">+3<span style="font-size:26px">min</span></div><div style="font-size:13px;color:rgba(255,255,255,.55)">after send</div></div>
+  </div>
+
+  <div class="g1 rise" style="left:72px;top:720px;width:520px;height:340px;--d:.5s">
+    <div class="lab">Where the clicks went</div>
+    <div class="brow" style="grid-template-columns:150px 1fr 30px"><div class="bn">Walkthrough video</div><div class="bt"><div class="bf grow" style="width:100%;background:linear-gradient(90deg,#3F86B8,var(--b))"></div></div><div class="bv">9</div></div>
+    <div class="brow" style="grid-template-columns:150px 1fr 30px"><div class="bn">In-stock saunas</div><div class="bt"><div class="bf grow" style="width:89%;background:linear-gradient(90deg,#D9853B,var(--a));--d:.45s"></div></div><div class="bv">8</div></div>
+    <div class="brow" style="grid-template-columns:150px 1fr 30px"><div class="bn">WhatsApp enquiry</div><div class="bt"><div class="bf grow" style="width:22%;background:var(--p);--d:.6s"></div></div><div class="bv">2</div></div>
+    <div class="brow" style="grid-template-columns:150px 1fr 30px"><div class="bn">Magazine PDF</div><div class="bt"><div class="bf grow" style="width:11%;background:var(--m);--d:.7s"></div></div><div class="bv">1</div></div>
+    <div class="brow" style="grid-template-columns:150px 1fr 30px"><div class="bn">Workshop tour</div><div class="bt"><div class="bf grow" style="width:11%;background:var(--m);--d:.8s"></div></div><div class="bv">1</div></div>
+    <div style="margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:300;color:rgba(255,255,255,.7)">Funnel <b class="mono" style="color:var(--b)">370</b> &rarr; <b class="mono" style="color:var(--a)">133</b> &rarr; <b class="mono" style="color:var(--p)">15</b> &rarr; <b class="mono" style="color:var(--m)">2</b> WhatsApp enquiries</div>
+  </div>
+
+  <div class="stage3d" style="left:640px;top:60px;width:940px;height:1080px">
+    <div class="hov" style="position:absolute;inset:0">
+      <div class="iso" style="left:470px;top:560px">
+        <div class="plate" style="transform:translateZ(0px);--d:.2s;border-color:rgba(168,230,190,.5)"><div class="pl" style="color:var(--m)">Smart list<span>expo leads + last 30 days</span></div></div>
+        <div class="plate" style="transform:translateZ(90px);--d:.35s;border-color:rgba(255,179,193,.5)"><div class="pl" style="color:var(--p)">Tracking<span>13 links &middot; UTM tagged</span></div></div>
+        <div class="plate" style="transform:translateZ(180px);--d:.5s;border-color:rgba(255,197,143,.5)"><div class="pl" style="color:var(--a)">HTML template<span>hand-coded &middot; mobile first</span></div></div>
+        <div class="plate" style="transform:translateZ(270px);--d:.65s;border-color:rgba(143,208,255,.55)"><div class="pl" style="color:var(--b)">Sending domain<span>mg.barrelsaunauk.com</span></div></div>
+        <div class="isophone" style="transform:translateZ(380px)"><div class="phone" data-phone style="box-shadow:0 0 0 1.5px rgba(255,255,255,.18) inset,0 0 80px rgba(143,208,255,.25)"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g1 rise" style="right:56px;top:72px;width:300px;--d:.6s">
+    <div class="lab">List health</div>
+    <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:rgba(255,255,255,.7)"><span>Spam</span><b class="mono" style="color:var(--m)">0%</b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:rgba(255,255,255,.7)"><span>Soft bounce</span><b class="mono" style="color:var(--m)">0%</b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:rgba(255,255,255,.7)"><span>Hard bounce</span><b class="mono">1.89%</b></div>
+    <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:rgba(255,255,255,.7)"><span>Unsubscribed</span><b class="mono">1.89%</b></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const IMGS=[
+ "6afa3533a30b968e3fa9d9aa/liam-unit-walkthrough-thumbnail.jpg",
+ "6af7251297818be4d4b719a7/wellness-edit-cover-clean.jpg",
+ "6af830437c3b573a622ce8e3/email-b-saunas-in-stock-sticker-v3.jpg",
+ "6af832aefdf6b54fd71acad2/email-b-card-wr-v5.jpg",
+ "6af832aefdf6b54fd71acad3/email-b-card-gl-v5.jpg",
+ "6af832ae77a01e4622d729dd/email-b-card-nm-v5.jpg",
+ "6af8212ea30b968e3f72cafb/email-b-sticky-steps-v2.jpg",
+ "6afa3fb177a01e46220e0cb7/email-b-phone-share-v2.jpg",
+ "6af8212e77a01e4622d5ecfc/email-b-james-quote-v2.jpg"
+].map(p=>"https://files.leadconnectorhq.com/file/"+p);
+IMGS.push("https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a96e859fac7854efe0a2fdc.jpeg");
+const phoneHTML='<div class="screen"><div class="island"></div><div class="sbar"><span>11:04</span><span>&#9679;&#9679;&#9679;</span></div><div class="scroll">'+IMGS.map(s=>'<img src="'+s+'" alt="">').join('')+'</div><div class="glare"></div></div>';
+document.querySelectorAll('[data-phone]').forEach(p=>p.innerHTML=phoneHTML);
+
+function countUp(el){
+  const to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),dur=1700,t0=performance.now();
+  (function f(t){let k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,3);el.textContent=(to*k).toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0);
+}
+function show(n){
+  document.querySelectorAll('.board').forEach(b=>{b.classList.remove('on','play')});
+  const b=document.getElementById('b'+n);b.classList.add('on');void b.offsetWidth;b.classList.add('play');
+  b.querySelectorAll('.cnt').forEach(countUp);
+  document.querySelectorAll('#ui button').forEach(x=>x.classList.toggle('on',x.dataset.v==n));
+  history.replaceState(null,'','#'+n);
+}
+document.querySelectorAll('#ui button').forEach(x=>x.onclick=()=>show(x.dataset.v));
+function fit(){const top=document.body.classList.contains('clean')?0:56;const s=Math.min(innerWidth/1600,(innerHeight-top)/1200);document.getElementById('stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H'){document.body.classList.toggle('clean');fit()} if(e.key>='1'&&e.key<='5')show(e.key)});
+fit();show(location.hash.slice(1)||1);
+</script>
+</body>
+</html>
